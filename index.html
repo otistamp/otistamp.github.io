@@ -295,9 +295,12 @@
             left: 0;
         }
 
+        .projects-label { margin-top: 0; }
+        ul.bullets a { color: var(--latte-blue); text-decoration: none; }
+
         .present { color: var(--latte-green); font-weight: 600; }
 
-        /* download button — web only, hidden in print */
+        /* download button - web only, hidden in print */
         .download-btn {
             display: inline-block;
             margin-top: 16px;
@@ -314,6 +317,11 @@
         }
 
         .download-btn:hover { background: var(--mocha-teal); }
+
+        /* keep a tall sidebar reachable on short desktop windows */
+        @media screen and (min-width: 701px) {
+            .left { min-height: 0; justify-content: safe center; overflow-y: auto; }
+        }
 
         /* ======================
            MOBILE STYLES
@@ -413,6 +421,8 @@
                 line-height: 1.2;
             }
 
+            .projects-label { margin-top: 6pt; }
+
             /* restore flex-direction for print */
             .page { flex-direction: row; }
             .job-top,
@@ -427,7 +437,7 @@
     <div class="left">
         <div>
             <div class="name">Otis<br>Stamp</div>
-            <div class="tagline">Principal Backend Engineer</div>
+            <div class="tagline">Principal Platform Engineer</div>
             <div class="contact">
                 <span>Gainesville, FL</span>
                 <span>786.280.9932</span>
@@ -439,17 +449,17 @@
 
         <div class="left-section">
             <div class="left-label">Summary</div>
-            <div class="summary-text">Forward-thinking engineer with an unfaltering desire to improve the performance and reliability of backend systems at scale. Proven success taking products from concept to production, designing distributed architectures, and leveraging the right technology to deliver functionality and insight across complex platforms.</div>
+            <div class="summary-text">Principal platform engineer who owns the AWS, Kubernetes, infrastructure-as-code and CI/CD foundation an engineering org ships on. A decade-plus of backend and data engineering means the platform is built around how application teams actually work.</div>
         </div>
 
         <div class="left-section">
             <div class="left-label">Strengths</div>
-            <div class="strength">Backend Service &amp; Application Development</div>
-            <div class="strength">Event-Driven Architecture</div>
-            <div class="strength">Async Processing &amp; Worker Queues</div>
-            <div class="strength">Cloud DevOps (AWS / Azure / GCP)</div>
-            <div class="strength">Docker &amp; Kubernetes</div>
-            <div class="strength">CI/CD Pipelines</div>
+            <div class="strength">Platform Engineering &amp; Developer Experience</div>
+            <div class="strength">Kubernetes &amp; AWS Infrastructure</div>
+            <div class="strength">Infrastructure as Code (Terraform / OpenTofu)</div>
+            <div class="strength">CI/CD &amp; Release Engineering</div>
+            <div class="strength">Observability &amp; Reliability</div>
+            <div class="strength">Distributed Backend &amp; Data Systems</div>
         </div>
 
         <div class="left-section">
@@ -460,15 +470,19 @@
             </div>
             <div class="tech-group">
                 <div class="tech-label">Datastores</div>
-                <div class="tech-value">MySQL, Postgres, Elasticsearch, MongoDB, Redis, Hadoop</div>
+                <div class="tech-value">MySQL, Postgres, Elasticsearch, MongoDB, Redis / Valkey, Athena, Hadoop</div>
             </div>
             <div class="tech-group">
                 <div class="tech-label">Infrastructure</div>
-                <div class="tech-value">Kubernetes, Helm, Terraform, Docker, GitHub Actions, GitLab CI</div>
+                <div class="tech-value">Kubernetes (EKS), Karpenter, KEDA, Helm, Argo CD, Terraform, OpenTofu, Docker, GitHub Actions (self-hosted ARC)</div>
             </div>
             <div class="tech-group">
                 <div class="tech-label">Messaging / Queues</div>
-                <div class="tech-value">AWS EventBridge, SQS, RabbitMQ, Redis</div>
+                <div class="tech-value">Kafka, AWS EventBridge, SQS, RabbitMQ, Redis</div>
+            </div>
+            <div class="tech-group">
+                <div class="tech-label">Observability</div>
+                <div class="tech-value">Prometheus, Grafana, Loki, Fluent Bit, CloudWatch, Sentry</div>
             </div>
         </div>
 
@@ -489,15 +503,18 @@
                 <span class="job-location">Gainesville, FL / Remote</span>
             </div>
             <div class="job-mid">
-                <span class="job-title">Principal Backend Engineer</span>
+                <span class="job-title">Principal Platform Engineer</span>
                 <span class="job-dates">May 2025 - <span class="present">Present</span></span>
             </div>
-            <div class="job-desc">Member of the fundraising and integrations pod, owning backend systems that extend the Feathr platform for nonprofit audience engagement and donor management.</div>
+            <div class="job-desc">Principal engineer on the platform team, owning AWS, EKS, infrastructure-as-code and CI/CD for the engineering org.</div>
             <ul class="bullets">
-                <li>Led greenfield development of an embeddable donation form from concept to launch, deployable on customer websites and fully integrated with the Feathr platform for donor audience segmentation and marketing automation</li>
-                <li>Integrated Stripe as the payment processor, handling donation capture, webhook event processing, and payment lifecycle state management</li>
-                <li>Built the data pipeline ingesting donation events into the Feathr platform, enabling downstream customer engagement workflows triggered by donor activity</li>
-                <li>Designed and built a centralized integrations platform connecting Feathr to third-party CRM vendors including Salesforce, Blackbaud, and Virtuous, enabling reliable data sync for nonprofit customer workflows</li>
+                <li>Designed and built the org's self-service infrastructure-as-code platform (OpenTofu): shared modules and plan-on-PR / apply-on-merge pipelines across every environment, with Cloudflare and the GitHub org also managed as code</li>
+                <li>Brought hand-built production infrastructure under code and hardened access with GitHub OIDC instead of static keys, a least-privilege plan role, per-workload IAM, and secrets kept out of state</li>
+                <li>Rolled out Karpenter on EKS in stages and built a dedicated node pool for self-hosted GitHub Actions runners (ARC), scaling to a 32-runner pool</li>
+                <li>Made deploys of stateful services safer with versioned database and search migrations, production dry runs on pull requests, gradual worker rollouts, disruption budgets and queue-based autoscaling</li>
+                <li>Expanded observability with kube-prometheus-stack and Fluent Bit to Loki log shipping, and hardened the Argo CD GitOps install</li>
+                <li>Built a shared AI code review service on Amazon Bedrock, running on the org's own runners and adopted across repositories</li>
+                <li>Previously on the integrations pod: built the CRM integrations platform (Salesforce, Blackbaud, Virtuous) and the donation event ingestion pipeline</li>
             </ul>
         </div>
 
@@ -510,7 +527,6 @@
                 <span class="job-title">Senior Software Engineer</span>
                 <span class="job-dates">February 2022 - October 2024</span>
             </div>
-            <div class="job-desc">Member of the platform engineering team responsible for empowering application engineers to build and run production-quality software at scale.</div>
             <ul class="bullets">
                 <li>Designed and introduced event-driven architecture across multiple products using AWS EventBridge and SQS, enabling reliable async propagation of state changes between decoupled services</li>
                 <li>Automated AWS and Azure infrastructure-as-code deployment using Terraform, reducing provisioning time and environment drift</li>
@@ -529,13 +545,11 @@
                 <span class="job-title">Senior Software Engineer</span>
                 <span class="job-dates">May 2018 - February 2022</span>
             </div>
-            <div class="job-desc">Developer and maintainer of Python backend microservices serving the digital marketing needs of thousands of customers.</div>
             <ul class="bullets">
                 <li>Designed and implemented a high-throughput asynchronous job and worker queue in Python (SQS, MongoDB), replacing a synchronous processing bottleneck and enabling reliable at-scale task execution with retry and failure handling</li>
                 <li>Built a Redis-backed caching layer between the application and Elasticsearch, significantly reducing query load and improving response times for high-traffic endpoints</li>
                 <li>Led migration of the entire backend codebase from Python 2.7 to 3.8, updating dependencies and ensuring zero-downtime continuity</li>
                 <li>Dockerized a monolithic application into independently deployable containers, improving service isolation, observability, and deployment reliability</li>
-                <li>Integrated Stripe and Intacct APIs to build a unified payment processing system coordinating billing logic across multiple stakeholder workflows</li>
             </ul>
         </div>
 
@@ -552,7 +566,6 @@
                 <li>Designed and maintained a RESTful API using Django REST Framework powering a consumer-facing web application</li>
                 <li>Migrated backend infrastructure from AWS EC2 instances to Docker containers deployed in a GCP Kubernetes cluster, improving scalability and operational consistency</li>
                 <li>Introduced CI via GitLab, establishing automated test gates across the engineering team</li>
-                <li>Ported a legacy WordPress site to a Django-backed application, consolidating the codebase and enabling programmatic content management</li>
             </ul>
         </div>
 
@@ -566,9 +579,7 @@
                 <span class="job-dates">August 2015 - July 2016</span>
             </div>
             <ul class="bullets">
-                <li>Integrated a recurring user subscription billing system</li>
-                <li>Implemented a web-based e-signature tool for document execution within the platform</li>
-                <li>Built a merchant payment processing feature enabling CPAs to charge client fees directly through the application</li>
+                <li>Built subscription billing and merchant payment processing for a CPA platform (AngularJS, Django)</li>
             </ul>
         </div>
 
@@ -587,6 +598,13 @@
                 <li>Built robust ETL pipelines processing millions of stream events per day, supporting licensing compliance and business analytics</li>
             </ul>
         </div>
+
+        <div class="right-label projects-label">Projects &amp; Open Source</div>
+        <ul class="bullets">
+            <li><a href="https://github.com/otistamp/glitchwing">glitchwing</a> - pure-Rust flight cockpit for WiFi-camera toy drones: live video, gamepad control and a neon HUD on Android</li>
+            <li><a href="https://github.com/PostHog/terraform-provider-posthog/pull/159">PostHog Terraform provider</a> - added the anonymize_ips project setting (Go, merged)</li>
+            <li><a href="https://github.com/pallets-eco/flask-caching/pull/638">flask-caching</a> - fixed memoize/cached under Python 3.14 annotations (merged)</li>
+        </ul>
 
     </div>
 </div>

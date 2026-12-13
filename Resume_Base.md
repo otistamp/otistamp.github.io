@@ -4,7 +4,7 @@
 ---
 
 # Otis Stamp
-**Principal Backend Engineer**
+**Principal Platform Engineer**
 Gainesville, FL | 786.280.9932 | otistamp@gmail.com
 https://github.com/otistamp
 
@@ -12,46 +12,48 @@ https://github.com/otistamp
 
 ## SUMMARY
 
-Forward-thinking engineer with an unfaltering desire to improve the performance and reliability of backend systems at scale. Proven success taking products from concept to production, designing distributed architectures, and leveraging the right technology to deliver functionality and insight across complex platforms.
+Principal platform engineer who owns the AWS, Kubernetes, infrastructure-as-code and CI/CD foundation an engineering org ships on. A decade-plus of backend and data engineering means the platform is built around how application teams actually work.
 
 ---
 
 ## STRENGTHS
 
-- Backend Service & Application Development
-- Event-Driven Architecture
-- Async Processing & Worker Queues
-- Cloud DevOps (AWS / Azure / GCP)
-- Docker & Kubernetes
-- CI/CD Pipelines
+- Platform Engineering & Developer Experience
+- Kubernetes & AWS Infrastructure
+- Infrastructure as Code (Terraform / OpenTofu)
+- CI/CD & Release Engineering
+- Observability & Reliability
+- Distributed Backend & Data Systems
 
 ---
 
 ## TECHNOLOGY SUMMARY
 
 **Languages:** Python, JavaScript, TypeScript, BASH, HTML, CSS, Rust, Java
-**Datastores:** MySQL, Postgres, Elasticsearch, MongoDB, Redis, Hadoop
-**Infrastructure:** Kubernetes, Helm, Terraform, Docker, GitHub Actions, GitLab CI
-**Messaging / Queues:** AWS EventBridge, SQS, RabbitMQ, Redis
+**Datastores:** MySQL, Postgres, Elasticsearch, MongoDB, Redis / Valkey, Athena, Hadoop
+**Infrastructure:** Kubernetes (EKS), Karpenter, KEDA, Helm, Argo CD, Terraform, OpenTofu, Docker, GitHub Actions (self-hosted ARC)
+**Messaging / Queues:** Kafka, AWS EventBridge, SQS, RabbitMQ, Redis
+**Observability:** Prometheus, Grafana, Loki, Fluent Bit, CloudWatch, Sentry
 
 ---
 
 ## EXPERIENCE
 
 ### Feathr - Gainesville, FL / Remote
-**Principal Backend Engineer** | May 2025 - Present
+**Principal Platform Engineer** | May 2025 - Present
 
-Member of the fundraising and integrations pod, owning backend systems that extend the Feathr platform for nonprofit audience engagement and donor management.
+Principal engineer on the platform team, owning AWS, EKS, infrastructure-as-code and CI/CD for the engineering org.
 
-- Led greenfield development of an embeddable donation form from concept to launch, deployable on customer websites and fully integrated with the Feathr platform for donor audience segmentation and marketing automation
-- Integrated Stripe as the payment processor, handling donation capture, webhook event processing, and payment lifecycle state management
-- Built the data pipeline ingesting donation events into the Feathr platform, enabling downstream customer engagement workflows triggered by donor activity
-- Designed and built a centralized integrations platform connecting Feathr to third-party CRM vendors including Salesforce, Blackbaud, and Virtuous, enabling reliable data sync for nonprofit customer workflows
+- Designed and built the org's self-service infrastructure-as-code platform (OpenTofu): shared modules and plan-on-PR / apply-on-merge pipelines across every environment, with Cloudflare and the GitHub org also managed as code
+- Brought hand-built production infrastructure under code and hardened access with GitHub OIDC instead of static keys, a least-privilege plan role, per-workload IAM, and secrets kept out of state
+- Rolled out Karpenter on EKS in stages and built a dedicated node pool for self-hosted GitHub Actions runners (ARC), scaling to a 32-runner pool
+- Made deploys of stateful services safer with versioned database and search migrations, production dry runs on pull requests, gradual worker rollouts, disruption budgets and queue-based autoscaling
+- Expanded observability with kube-prometheus-stack and Fluent Bit to Loki log shipping, and hardened the Argo CD GitOps install
+- Built a shared AI code review service on Amazon Bedrock, running on the org's own runners and adopted across repositories
+- Previously on the integrations pod: built the CRM integrations platform (Salesforce, Blackbaud, Virtuous) and the donation event ingestion pipeline
 
 ### Trajector - Gainesville, FL / Remote
 **Senior Software Engineer** | February 2022 - October 2024
-
-Member of the platform engineering team responsible for empowering application engineers to build and run production-quality software at scale.
 
 - Designed and introduced event-driven architecture across multiple products using AWS EventBridge and SQS, enabling reliable async propagation of state changes between decoupled services
 - Automated AWS and Azure infrastructure-as-code deployment using Terraform, reducing provisioning time and environment drift
@@ -62,41 +64,37 @@ Member of the platform engineering team responsible for empowering application e
 ### Feathr - Gainesville, FL / Remote
 **Senior Software Engineer** | May 2018 - February 2022
 
-Developer and maintainer of Python backend microservices serving the digital marketing needs of thousands of customers.
-
 - Designed and implemented a high-throughput asynchronous job and worker queue in Python (SQS, MongoDB), replacing a synchronous processing bottleneck and enabling reliable at-scale task execution with retry and failure handling
 - Built a Redis-backed caching layer between the application and Elasticsearch, significantly reducing query load and improving response times for high-traffic endpoints
 - Led migration of the entire backend codebase from Python 2.7 to 3.8, updating dependencies and ensuring zero-downtime continuity
 - Dockerized a monolithic application into independently deployable containers, improving service isolation, observability, and deployment reliability
-- Integrated Stripe and Intacct APIs to build a unified payment processing system coordinating billing logic across multiple stakeholder workflows
 
 ### Peerfit - Remote
 **Lead Backend Engineer** | July 2016 - April 2018
 
-Led backend API development for a group fitness platform on a fully remote, sprint-based delivery schedule.
-
 - Designed and maintained a RESTful API using Django REST Framework powering a consumer-facing web application
 - Migrated backend infrastructure from AWS EC2 instances to Docker containers deployed in a GCP Kubernetes cluster, improving scalability and operational consistency
 - Introduced CI via GitLab, establishing automated test gates across the engineering team
-- Ported a legacy WordPress site to a Django-backed application, consolidating the codebase and enabling programmatic content management
 
 ### Stonevault - Gainesville, FL
 **Software Engineer** | August 2015 - July 2016
 
-Full-stack development, deployment, and maintenance of a social accounting web application for CPAs built with AngularJS and Django REST Framework.
-
-- Integrated a recurring user subscription billing system
-- Implemented a web-based e-signature tool for document execution within the platform
-- Built a merchant payment processing feature enabling CPAs to charge client fees directly through the application
+- Built subscription billing and merchant payment processing for a CPA platform (AngularJS, Django)
 
 ### Grooveshark - Gainesville, FL
 **Data Engineer** | January 2012 - May 2015
 
-Member of the data engineering team for a large-scale music streaming platform serving millions of users.
-
 - Designed and implemented the royalty reporting system, aggregating streaming data to generate accurate per-label and per-artist payouts
 - Migrated 8,000 subscribed users between payment processors with zero data loss
 - Built robust ETL pipelines processing millions of stream events per day, supporting licensing compliance and business analytics
+
+---
+
+## PROJECTS & OPEN SOURCE
+
+- [glitchwing](https://github.com/otistamp/glitchwing) - pure-Rust flight cockpit for WiFi-camera toy drones: live video, gamepad control and a neon HUD on Android
+- [PostHog Terraform provider](https://github.com/PostHog/terraform-provider-posthog/pull/159) - added the anonymize_ips project setting (Go, merged)
+- [flask-caching](https://github.com/pallets-eco/flask-caching/pull/638) - fixed memoize/cached under Python 3.14 annotations (merged)
 
 ---
 
