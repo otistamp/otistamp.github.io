@@ -5,7 +5,7 @@
 
 # Otis Stamp
 **Principal Platform Engineer**
-Gainesville, FL | 786.280.9932 | otistamp@gmail.com
+Gainesville, FL | otistamp@gmail.com
 https://github.com/otistamp
 
 ---
